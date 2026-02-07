@@ -72,6 +72,6 @@ int main()
     cq.push(3);
     cq.push(4);
     cq.printcq();
-    cout<< cq.front();
+    cout<< cq.front()<<endl;
     return 0;
 }
