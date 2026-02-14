@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <queue>
+#include <map>
 
 using namespace std;
 
@@ -65,11 +66,25 @@ void print_levelorder(Node* root)
     queue<Node*> q;
 
     q.push(root);
+    q.push(NULL);
 
     while(q.size()>0)
     {
         Node* curr = q.front();
         q.pop();
+
+        if(curr == NULL)
+        {
+            if(!q.empty())
+            {
+                cout<<endl;
+                q.push(NULL);
+                continue;
+            }
+            else{
+                break;
+            } 
+        }
 
         cout<< curr->data<< " ";
 
@@ -117,6 +132,62 @@ int Sum_Nodes(Node* root)
     return a+b+root->data;
 }
 
+void print_topView(Node* root)
+{
+    queue<pair<Node*,int>> q;
+    map<int,int> m; //<horizontal_distance, node data>
+    q.push({root,0});
+
+    while(q.size()>0)
+    {
+        Node* curr=q.front().first;
+        int currHorizontalDist = q.front().second;
+        q.pop();
+
+        if(m.find(currHorizontalDist)==m.end())
+        {
+            m[currHorizontalDist] = curr->data;
+        }
+        if(curr->left != NULL)
+        {
+            q.push({curr->left,currHorizontalDist-1});
+        }
+
+        if(curr->right != NULL)
+        {
+            q.push({curr->right,currHorizontalDist+1});
+        }
+    }
+
+    for(auto it:m)
+    {
+        cout<<it.second<<" ";
+    }
+    cout<< endl;
+}
+
+void kthLevel(Node* root, int k)
+{
+    if(root==NULL) return;
+    if(k==1)
+    {   
+        cout<< root->data<<" ";
+        return;
+    }
+    kthLevel(root->left,k-1);
+    kthLevel(root->right,k-1);
+}
+
+int Sum_Tree(Node* root)
+{
+    if(root == NULL) return 0;
+    int leftsum = Sum_Tree(root->left);
+    int rightsum = Sum_Tree(root->right);
+    
+    root->data += leftsum+rightsum;
+    return root->data;
+}
+
 int main()
 {
     vector<int> preorder = {1,2,-1,-1,3,4,-1,-1,5,-1,-1};
@@ -141,5 +212,15 @@ int main()
     cout<< "Number of Nodes in BT are: "<<count_Nodes(root)<<endl;
     cout<< "The Sum of All Nodes are: "<<Sum_Nodes(root)<<endl;
     
+    cout<< "Top View: ";
+    print_topView(root);
+    cout<< "Kth Level: ";
+    kthLevel(root,3);
+    cout<<endl;
+    print_preorder(root);
+    Sum_Tree(root);
+    cout<<endl;
+    print_preorder(root);
+    cout<<endl;
     return 0; 
 }
