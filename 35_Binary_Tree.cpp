@@ -89,7 +89,7 @@ void print_levelorder(Node* root)
         cout<< curr->data<< " ";
 
         if(curr->left != NULL)
-        {
+    {
             q.push(curr->left);
         }
         if(curr->right != NULL)
