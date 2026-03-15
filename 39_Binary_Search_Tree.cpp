@@ -54,7 +54,7 @@ Node* InorderSuccessor(Node* root)// It is the leftmost node in the right subtre
         root = root->left;
     }
     return root;
-}
+};
 Node* DeleteNode(Node* root, int val)
 {
     if(root==NULL) return NULL;
@@ -83,18 +83,70 @@ Node* DeleteNode(Node* root, int val)
 
     }
     return root;
+};
+
+void make_inorder(Node*root,vector<int>& arr)
+{
+    if(root==NULL) return;
+    make_inorder(root->left,arr);
+    arr.push_back(root->data);
+    make_inorder(root->right,arr);
 }
+
+Node* buildBSTfromSorted(vector<int> arr,int st, int end)
+{
+    if(st>end) return NULL;
+    int mid = st+(end-st)/2;
+
+    Node* root = new Node(arr[mid]);
+    root->left = buildBSTfromSorted(arr,st,mid-1);
+    root->right = buildBSTfromSorted(arr,mid+1,end);
+    return root;
+};
+
+Node* Merge2BST(Node* root1,Node* root2)
+{
+    vector<int> arr1,arr2;
+    make_inorder(root1,arr1);
+    make_inorder(root2,arr2);
+
+    vector<int> temp;
+
+    int i=0,j=0;
+    while(i<arr1.size() && j<arr2.size())
+    {
+        if(arr1[i]<arr2[j]) temp.push_back(arr1[i++]);
+        else temp.push_back(arr2[j++]);
+    }
+
+    while(i<arr1.size()) temp.push_back(arr1[i++]);
+    while(j<arr2.size()) temp.push_back(arr2[j++]);
+
+    return buildBSTfromSorted(temp,0,temp.size()-1);
+
+};
 
 int main()
 {
-    vector<int> arr = {9,7,4,5,8,6,3,0,3,2,1};
-    Node* root = buildBST(arr);
-    inorder(root);
+    // vector<int> arr = {9,7,4,5,8,6,3,0,3,2,1};
+    vector<int> arr1 = {2,3,4,9,4,7};
+    vector<int> arr2 = {6,80,1,6,10,2};
+
+    // Node* root = buildBST(arr);
+    Node* root1 = buildBST(arr1);
+    Node* root2 = buildBST(arr2);
+
+    Node* root3 = Merge2BST(root1,root2);
+    inorder(root3);
+
+    
     cout<<endl;
-    cout<<search(root,56);
-    cout<<endl;
-    DeleteNode(root,6);
-    inorder(root);
-    cout<<endl;
+    // inorder(root);
+    // cout<<endl;
+    // cout<<search(root,56);
+    // cout<<endl;
+    // DeleteNode(root,6);
+    // inorder(root);
+    // cout<<endl;
     return 0;
 }
