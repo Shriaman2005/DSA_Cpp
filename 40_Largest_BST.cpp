@@ -51,6 +51,66 @@ int largestbst(Node* root){
 
 }
 
+Node* rightmostInleftsubtree(Node* root)
+{
+    Node* ans;
+
+    while(root!= NULL)
+    {
+        ans = root;
+        root = root->right;
+    }
+
+    return ans;
+}
+
+Node* leftmostInrightsubtree(Node* root)
+{
+    Node* ans;
+
+    while(root!= NULL)
+    {
+        ans = root;
+        root = root->left;
+    }
+
+    return ans;
+}
+
+vector<int> getpredsucc(Node* root, int key)
+{
+    Node* curr = root;
+    Node* pred = NULL;
+    Node* succ = NULL;
+
+    while(curr!=NULL)
+    {
+        if(key<root->data)
+        {
+            succ = curr;
+            curr = curr->left;
+        }
+        else if(key > curr->data)
+        {
+            pred = curr;
+            curr = curr->right;
+        }
+        else
+        {
+            if(curr->left!=NULL)
+            {
+               pred = rightmostInleftsubtree(curr->left);
+            }
+            if(curr->right != NULL)
+            {
+                succ = leftmostInrightsubtree(curr->right);
+            }
+            break;
+        }
+    }
+    return {pred->data,succ->data};
+}
+
 int main()
 {
     Node* root = new Node(10);
@@ -61,5 +121,10 @@ int main()
     root->right->right= new Node(7);
 
     cout<< largestbst(root)<<endl;
+
+    int key = 7;
+    vector<int> ans = getpredsucc(root,key);
+    cout<< "predecessor: "<< ans[0] << endl;
+    cout << "successor: " << ans[1] << endl;
     return 0;
 }
