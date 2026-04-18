@@ -35,3 +35,50 @@ public:
         return ans;   // final peak index
     }
 };
+
+//Leetcode 81 / Search in Rotated Sorted Array II.
+class Solution {
+public:
+    bool search(vector<int>& nums, int t) {
+        int st = 0, end = nums.size() - 1;
+
+        while (st <= end)
+        {   
+            int mid = st + (end - st) / 2;
+
+            // agar mid pe hi target mil gaya
+            if (nums[mid] == t) return true;
+
+            // case: duplicates → kuch samajh nahi aa raha kaunsa part sorted hai
+            // isliye safely range shrink kar do
+            else if (nums[st] == nums[mid] && nums[mid] == nums[end])
+            {
+                st++;
+                end--;
+            }
+
+            // case: left half sorted hai
+            else if (nums[st] <= nums[mid])
+            {
+                // check karo target left range me aata hai ya nahi
+                if (t >= nums[st] && t < nums[mid])
+                    end = mid - 1;   // left me search karo
+                else
+                    st = mid + 1;   // right me jao
+            }
+
+            // case: right half sorted hai
+            else
+            {
+                // check karo target right range me hai ya nahi
+                if (t > nums[mid] && t <= nums[end])
+                    st = mid + 1;   // right me search
+                else
+                    end = mid - 1; // left me jao
+            }
+        }
+
+        // agar pura search kar liya aur nahi mila
+        return false;
+    }
+};
