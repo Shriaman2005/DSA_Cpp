@@ -55,7 +55,7 @@ class List{
 
     void pop_front()
     {
-        if(head =NULL)
+        if(head ==NULL)
         {
             cout<< "LL is empty";
             return;
@@ -68,7 +68,7 @@ class List{
 
     void pop_back()
     {
-        if (head = NULL)
+        if (head == NULL)
         {
             cout<< "LL is empty";
             return;

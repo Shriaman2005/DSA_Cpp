@@ -56,7 +56,7 @@ Isliye answer = true
 
 👉 Rotation ka matlab hai string ko shift karna
 👉 Aur saari shifts `s + s` me already present hoti hain
-
+*/
 
 class Solution {
 public:
@@ -81,4 +81,40 @@ public:
     }
 };
 
-*/
+// LC 451 Sort characters by Frequency
+class Solution {
+public:
+    string frequencySort(string s) {
+        // buckets[i] = un sab characters ka list jinki frequency = i
+        vector<vector<char>> buckets(s.size() + 1);
+
+        // freq array: ASCII chars ki frequency store karega
+        int freq[128] = {0};
+
+        // Step 1: har character ki frequency count karo
+        for (int i = 0; i < s.size(); i++) {
+            freq[s[i]]++;   // s[i] automatically ASCII index ban jata hai
+        }
+        
+        // Step 2: characters ko unki frequency ke hisaab se buckets me daalo
+        for (int i = 0; i < 128; i++) {
+            if (freq[i] > 0) {
+                // i = ASCII value → (char)i se wapas character banega
+                buckets[freq[i]].push_back((char)i);
+            }
+        }
+
+        // Step 3: answer build karo (high freq → low freq)
+        string ans;
+        for (int i = s.size(); i > 0; i--) {
+            // har bucket me jo characters hain unko process karo
+            for (char c : buckets[i]) {
+                // character ko i baar add karo
+                ans.append(i, c);
+            }
+        }
+
+        return ans;
+    }
+};
+
