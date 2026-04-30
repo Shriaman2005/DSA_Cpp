@@ -132,7 +132,45 @@ class List{
         cout<< "NULL"<<endl;
     }
 };
+/*
+```cpp
+// Linked List Reverse Function (Iterative - 3 Pointer Approach)
 
+ListNode* reverser(ListNode* head)
+{
+    // prev initially NULL hoga (kyunki reversed list ka last NULL pe point karega)
+    ListNode* prev = NULL;
+
+    // curr initially head pe hoga (jahan se traversal start karna hai)
+    ListNode* curr = head;
+
+    // next pointer temporary storage ke liye (connection lose na ho)
+    ListNode* next = NULL;
+
+    // jab tak pura list traverse nahi hota
+    while(curr != NULL)
+    {
+        // step 1: next node save karo
+        next = curr->next;
+
+        // step 2: current node ka link reverse karo
+        // pehle jo aage point kar raha tha, ab peeche karega
+        curr->next = prev;
+
+        // step 3: prev ko aage badhao
+        // prev ab current ban jayega
+        prev = curr;
+
+        // step 4: curr ko next pe move karo
+        curr = next;
+    }
+
+    // loop ke baad prev new head ban jata hai
+    return prev;
+}
+```
+
+*/
 int main()
 {
     List ll;
